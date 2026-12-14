@@ -1,0 +1,20 @@
+.vs/
+bin/
+obj/
+/Backend/Controllers/PayrollConfigurationController.cs
+/Backend/Controllers/SalaryStructureController.cs
+/Backend/wwwroot/uploads/branding
+
+!.env.example
+Frontend/school-management-system/.env
+Frontend/school-management-system/.env
+
+Backend/appsettings.Development.json
+
+# Python AI Platform
+AI-Platform/.venv/
+AI-Platform/.env
+AI-Platform/data/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/

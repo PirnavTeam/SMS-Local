@@ -1,0 +1,72 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<RollForward>Minor</RollForward>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<UseAppHost>false</UseAppHost>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Using Include="Finbuckle.MultiTenant" />
+		<Using Include="Finbuckle.MultiTenant.Abstractions" />
+	</ItemGroup>
+
+	<ItemGroup>
+
+		<!-- Swagger / OpenAPI -->
+		<PackageReference Include="Swashbuckle.AspNetCore"
+						  Version="7.2.0" />
+
+		<!-- Authentication -->
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer"
+						  Version="8.0.7" />
+
+		<PackageReference Include="System.IdentityModel.Tokens.Jwt"
+						  Version="8.3.0" />
+
+		<!-- Entity Framework Core -->
+		<PackageReference Include="Microsoft.EntityFrameworkCore"
+						  Version="8.0.18" />
+
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Relational"
+						  Version="8.0.18" />
+
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Design"
+						  Version="8.0.18">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>
+				runtime; build; native; contentfiles; analyzers; buildtransitive
+			</IncludeAssets>
+		</PackageReference>
+
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools"
+						  Version="8.0.18">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>
+				runtime; build; native; contentfiles; analyzers; buildtransitive
+			</IncludeAssets>
+		</PackageReference>
+
+		<!-- MySQL Provider -->
+		<PackageReference Include="Pomelo.EntityFrameworkCore.MySql"
+						  Version="8.0.2" />
+
+		<!-- Password Hashing -->
+		<PackageReference Include="BCrypt.Net-Next"
+						  Version="4.0.3" />
+
+		<!-- Multi-Tenancy (Finbuckle) -->
+		<PackageReference Include="Finbuckle.MultiTenant.AspNetCore"
+						  Version="8.0.0" />
+		<PackageReference Include="Finbuckle.MultiTenant.EntityFrameworkCore"
+						  Version="8.0.0" />
+
+	</ItemGroup>
+
+	<Target Name="UnblockGeneratedAssemblies" AfterTargets="Build" Condition="'$(OS)' == 'Windows_NT'">
+		<Exec Command="powershell -NoProfile -Command &quot;Get-ChildItem -Path '$(TargetDir)' -Recurse | Unblock-File -ErrorAction SilentlyContinue&quot;" ContinueOnError="true" />
+	</Target>
+
+</Project>
